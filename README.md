@@ -10,11 +10,11 @@
 
 **Thành viên nhóm**
 
-| STT | Họ tên | MSSV |
-|---|---|---|
-| 1 | Đặng Toàn Quốc | 102220080 |
-| 2 | Lê Anh Vũ | 102220134 |
-| 3 | Lê Thanh Khiêm | 102220111 |
+| STT | Họ tên | MSSV | id |
+|---|---|---|---|
+| 1 | Đặng Toàn Quốc | 102220080 | dangquoc123 |
+| 2 | Lê Anh Vũ | 102220134 | anhvu2704 |
+| 3 | Lê Thanh Khiêm | 102220111 | LionKK020204 |
 
 Cài đặt lại MDM theo LLaDA cùng một ARM đối chứng (cùng kiến trúc, chỉ khác mặt nạ chú ý), chạy ở cỡ
 1–18 triệu tham số trên tiếng Việt mức ký tự, huấn luyện trên Mac M4 (PyTorch MPS).
