@@ -31,9 +31,7 @@ def syllable_vocab():
     x = np.load(ROOT / "data" / "wiki_train.npy")
     text = "".join(np.array(CHARS)[x])
     cnt = collections.Counter(text.split())
-    vocab = sorted(w for w, c in cnt.items() if c >= 5)
-    path.write_text(json.dumps(vocab, ensure_ascii=False), encoding="utf-8")
-    return set(vocab)
+    return {w for w, c in cnt.items() if c >= 5}
 
 
 def quality(gen_texts, vocab):

@@ -53,3 +53,40 @@
 | MDM low_confidence khối 16 16 bước | 16 | 4.74 | 85.2 | 96.2 |
 | MDM low_confidence khối 16 32 bước | 32 | 3.313 | 86.0 | 94.3 |
 | MDM low_confidence khối 16 64 bước | 64 | 1.987 | 99.9 | 75.1 |
+
+## E3b — Điền câu Kiều với random/low-confidence remasking
+
+| Hướng | Chế độ | Bước | NFE | Cách che | Exact match % ↑ | Char accuracy % ↑ |
+|---|---|---|---|---|---|---|
+| ngược | tự do | 5 | 5.0 | low_confidence | 28.1 | 81.2 |
+| ngược | tự do | 5 | 5.0 | random | 1.0 | 55.3 |
+| ngược | tự do | 10 | 10.0 | low_confidence | 68.9 | 92.2 |
+| ngược | tự do | 10 | 10.0 | random | 3.3 | 56.2 |
+| ngược | tự do | 20 | 20.0 | low_confidence | 88.0 | 96.5 |
+| ngược | tự do | 20 | 20.0 | random | 4.3 | 55.8 |
+| ngược | tự do | 40 | 40.0 | low_confidence | 92.7 | 97.3 |
+| ngược | tự do | 40 | 40.0 | random | 6.3 | 55.8 |
+| ngược | biết độ dài | 5 | 5.0 | low_confidence | 35.6 | 84.6 |
+| ngược | biết độ dài | 5 | 5.0 | random | 1.3 | 58.7 |
+| ngược | biết độ dài | 10 | 10.0 | low_confidence | 67.9 | 92.6 |
+| ngược | biết độ dài | 10 | 10.0 | random | 2.5 | 58.4 |
+| ngược | biết độ dài | 20 | 20.0 | low_confidence | 84.5 | 95.2 |
+| ngược | biết độ dài | 20 | 20.0 | random | 3.9 | 60.1 |
+| ngược | biết độ dài | 40 | 30.0 | low_confidence | 91.5 | 97.0 |
+| ngược | biết độ dài | 40 | 30.0 | random | 5.9 | 60.6 |
+| xuôi | tự do | 5 | 5.0 | low_confidence | 38.3 | 83.3 |
+| xuôi | tự do | 5 | 5.0 | random | 4.6 | 58.5 |
+| xuôi | tự do | 10 | 10.0 | low_confidence | 61.7 | 90.2 |
+| xuôi | tự do | 10 | 10.0 | random | 7.3 | 60.6 |
+| xuôi | tự do | 20 | 20.0 | low_confidence | 75.7 | 91.6 |
+| xuôi | tự do | 20 | 20.0 | random | 11.0 | 61.9 |
+| xuôi | tự do | 40 | 40.0 | low_confidence | 82.2 | 94.3 |
+| xuôi | tự do | 40 | 40.0 | random | 10.8 | 62.2 |
+| xuôi | biết độ dài | 5 | 5.0 | low_confidence | 55.1 | 90.8 |
+| xuôi | biết độ dài | 5 | 5.0 | random | 10.7 | 76.0 |
+| xuôi | biết độ dài | 10 | 10.0 | low_confidence | 75.2 | 94.5 |
+| xuôi | biết độ dài | 10 | 10.0 | random | 19.2 | 78.3 |
+| xuôi | biết độ dài | 20 | 20.0 | low_confidence | 83.2 | 95.7 |
+| xuôi | biết độ dài | 20 | 20.0 | random | 23.0 | 78.3 |
+| xuôi | biết độ dài | 40 | 29.9 | low_confidence | 86.5 | 96.2 |
+| xuôi | biết độ dài | 40 | 29.9 | random | 26.7 | 79.1 |

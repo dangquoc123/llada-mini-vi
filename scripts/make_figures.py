@@ -165,6 +165,19 @@ def e3():
     tables.append("## E3 — Chiến lược lấy mẫu\n\n" + "\n".join(md))
 
 
+def e3b():
+    p = RES / "e3b_infill_remask_kieu400.json"
+    if not p.exists():
+        return
+    rows = json.loads(p.read_text(encoding="utf-8"))["table"]
+    md = ["| Hướng | Chế độ | Bước | NFE | Cách che | Exact match % ↑ | Char accuracy % ↑ |",
+          "|---|---|---|---|---|---|---|"]
+    for r in rows:
+        md.append(f"| {r['direction']} | {r['mode']} | {r['steps']} | {r['nfe']} | "
+                  f"{r['remasking']} | {r['exact_match']} | {r['char_acc']} |")
+    tables.append("## E3b — Điền câu Kiều với random/low-confidence remasking\n\n" + "\n".join(md))
+
+
 def e2_curves():
     """Đường học trên Truyện Kiều."""
     runs = [("kieu400_mdm_m", "mdm", "-", "MDM, Kiều-400"), ("kieu400_arm_m", "arm", "-", "ARM, Kiều-400"),
@@ -186,7 +199,7 @@ def e2_curves():
 
 
 if __name__ == "__main__":
-    for f in (e1, e2, e2_curves, e3):
+    for f in (e1, e2, e2_curves, e3, e3b):
         try:
             f()
         except Exception as ex:  # bỏ qua hình chưa có kết quả
