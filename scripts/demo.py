@@ -27,11 +27,28 @@ def show(ids):
     return "".join("_" if i == MASK else ("|" if i == SEP else decode([i])) for i in ids)
 
 
+def positive_int(value):
+    number = int(value)
+    if number < 1:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return number
+
+
 @torch.no_grad()
 def trace_fill(model, x, lo, hi, remasking="low_confidence", every=1):
     """Mở ô tin nhất, một ô mỗi bước, in vùng [lo, hi) sau mỗi `every` bước."""
+    if x.ndim != 2 or x.shape[0] != 1:
+        raise ValueError("trace_fill expects exactly one sequence")
+    if not 0 <= lo <= hi <= x.shape[1]:
+        raise ValueError("trace range must lie within the input sequence")
+    if remasking not in ("low_confidence", "random"):
+        raise ValueError(f"unsupported remasking strategy: {remasking}")
+    if every < 1:
+        raise ValueError("every must be positive")
     x = x.clone()
     n = int((x == MASK).sum())
+    if n == 0:
+        return x
     counts = _split_counts((x == MASK).sum(1), n)
     for i in range(n):
         logits = model(x).float()
@@ -47,11 +64,13 @@ def trace_fill(model, x, lo, hi, remasking="low_confidence", every=1):
 
 
 def kieu(a, dev):
-    data = KieuData(dev, 96, "kieu400")
+    data = KieuData(dev, 96, a.data)
+    if not 0 <= a.pair < len(data.test_pairs):
+        raise ValueError(f"--pair must be between 0 and {len(data.test_pairs) - 1}")
     i = data.test_pairs[a.pair]
     prev, nxt = data.lines[i], data.lines[i + 1]
-    mdm, _ = load(str(ROOT / "ckpt/kieu400_mdm_m.pt"), dev)
-    arm, _ = load(str(ROOT / "ckpt/kieu400_arm_m.pt"), dev)
+    mdm, _ = load(str(a.mdm or ROOT / f"ckpt/{a.data}_mdm_m.pt"), dev)
+    arm, _ = load(str(a.arm or ROOT / f"ckpt/{a.data}_arm_m.pt"), dev)
     print(f"\nCặp test #{a.pair} (mô hình chưa từng được HỎI cặp này, chỉ đọc nó trong bài thơ)")
     print(f"  câu i   : {prev}\n  câu i+1 : {nxt}\n")
     print("1) Hỏi bằng câu lệnh")
@@ -83,8 +102,11 @@ def wiki(a, dev):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pair", type=int, default=0)
+    ap.add_argument("--data", choices=("kieu", "kieu400"), default="kieu400")
+    ap.add_argument("--mdm", default=None, help="mặc định ckpt/<data>_mdm_m.pt")
+    ap.add_argument("--arm", default=None, help="mặc định ckpt/<data>_arm_m.pt")
     ap.add_argument("--trace", action="store_true")
-    ap.add_argument("--every", type=int, default=4, help="in sau mỗi bao nhiêu bước")
+    ap.add_argument("--every", type=positive_int, default=4, help="in sau mỗi bao nhiêu bước")
     ap.add_argument("--wiki", default=None)
     ap.add_argument("--remasking", default="random", choices=["random", "low_confidence"])
     a = ap.parse_args()

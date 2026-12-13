@@ -1,5 +1,7 @@
 """Vẽ figures/*.png và results/tables.md từ results/*.json."""
+import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -137,6 +139,8 @@ def e3():
     rows = json.loads(p.read_text(encoding="utf-8"))["rows"]
     mdm = [r for r in rows if r["kind"] == "mdm"]
     ref = {r["kind"]: r for r in rows if r["kind"] in ("ref", "arm")}
+    if not mdm:
+        raise ValueError(f"No MDM sampling rows found in {p}")
     combos = [("low_confidence", 64, "độ tin thấp, 1 khối"), ("low_confidence", 16, "độ tin thấp, khối 16"),
               ("random", 64, "ngẫu nhiên, 1 khối"), ("random", 16, "ngẫu nhiên, khối 16")]
     fig, axes = plt.subplots(1, 2, figsize=(8.4, 3.4))
@@ -165,6 +169,18 @@ def e3():
     tables.append("## E3 — Chiến lược lấy mẫu\n\n" + "\n".join(md))
 
 
+def update_e3_table_only(section):
+    path = RES / "tables.md"
+    previous = path.read_text(encoding="utf-8") if path.exists() else ""
+    retained = [
+        part.strip()
+        for part in re.split(r"(?m)(?=^## )", previous)
+        if part.strip() and not part.lstrip().startswith("## E3 —")
+    ]
+    retained.append(section)
+    path.write_text("\n\n".join(retained) + "\n", encoding="utf-8")
+
+
 def e2_curves():
     """Đường học trên Truyện Kiều."""
     runs = [("kieu400_mdm_m", "mdm", "-", "MDM, Kiều-400"), ("kieu400_arm_m", "arm", "-", "ARM, Kiều-400"),
@@ -186,6 +202,17 @@ def e2_curves():
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Vẽ hình và bảng từ kết quả thực nghiệm.")
+    parser.add_argument("--e3-only", action="store_true",
+                        help="chỉ cập nhật hình E3 và phần E3 trong bảng, giữ nguyên E1/E2")
+    args = parser.parse_args()
+    if args.e3_only:
+        e3()
+        if not tables:
+            raise FileNotFoundError(f"Cannot build E3 figure/table; missing or invalid {RES / 'e3_sampling.json'}")
+        update_e3_table_only(tables[0])
+        print("hình →", FIG / "e3_sampling.png", "| bảng E3 →", RES / "tables.md")
+        raise SystemExit(0)
     for f in (e1, e2, e2_curves, e3):
         try:
             f()
