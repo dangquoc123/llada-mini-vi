@@ -21,31 +21,8 @@ from lladamini.model import default_device, load  # noqa: E402
 from lladamini.vocab import encode  # noqa: E402
 
 
-def positive_int(value):
-    value = int(value)
-    if value < 1:
-        raise argparse.ArgumentTypeError("giá trị phải là số nguyên dương")
-    return value
-
-
-def step_list(value):
-    try:
-        steps = [int(s.strip()) for s in value.split(",") if s.strip()]
-    except ValueError as ex:
-        raise argparse.ArgumentTypeError("steps phải là danh sách số nguyên cách nhau bởi dấu phẩy") from ex
-    if not steps or any(s < 1 for s in steps):
-        raise argparse.ArgumentTypeError("steps phải chứa ít nhất một số nguyên dương")
-    return steps
-
-
 @torch.no_grad()
 def infill(model, queries, golds, free, steps, remask, dev, bs=128):
-    if steps < 1:
-        raise ValueError("steps phải là số nguyên dương")
-    if bs < 1:
-        raise ValueError("bs phải là số nguyên dương")
-    if len(queries) == 0:
-        return [], 0.0
     groups = defaultdict(list)
     for k, ((d, given), gold) in enumerate(zip(queries, golds)):
         n = FREE if free else len(encode(gold))
@@ -66,8 +43,8 @@ def infill(model, queries, golds, free, steps, remask, dev, bs=128):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default="kieu400")
-    ap.add_argument("--steps", type=step_list, default=step_list("5,10,20,40"))
-    ap.add_argument("--seeds", type=positive_int, default=3)
+    ap.add_argument("--steps", default="5,10,20,40")
+    ap.add_argument("--seeds", type=int, default=3)
     a = ap.parse_args()
     dev = default_device()
     data = KieuData(dev, 96, a.data)
@@ -80,7 +57,7 @@ def main():
         else:
             q, gold = [("prev", lines[i + 1]) for i in pairs], [lines[i] for i in pairs]
         for free in (True, False):
-            for steps in a.steps:
+            for steps in map(int, a.steps.split(",")):
                 for remask in ("low_confidence", "random"):
                     seeds = [0] if remask == "low_confidence" else list(range(a.seeds))
                     ems, cas = [], []

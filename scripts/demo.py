@@ -30,10 +30,6 @@ def show(ids):
 @torch.no_grad()
 def trace_fill(model, x, lo, hi, remasking="low_confidence", every=1):
     """Mở ô tin nhất, một ô mỗi bước, in vùng [lo, hi) sau mỗi `every` bước."""
-    if every < 1:
-        raise ValueError("every phải là số nguyên dương")
-    if remasking not in ("low_confidence", "random"):
-        raise ValueError(f"remasking không hợp lệ: {remasking}")
     x = x.clone()
     n = int((x == MASK).sum())
     counts = _split_counts((x == MASK).sum(1), n)
