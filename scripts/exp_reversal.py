@@ -8,6 +8,7 @@ import argparse
 import json
 import sys
 from pathlib import Path
+from typing import List, Sequence, Tuple
 
 import torch
 
@@ -19,8 +20,14 @@ from lladamini.mdm import mdm_generate  # noqa: E402
 from lladamini.model import default_device, load  # noqa: E402
 from lladamini.vocab import MASK, NEXT, PAD, PREV, SEP, decode, encode  # noqa: E402
 
+DIRECTIONS = ("next", "prev")
+TEN_HUONG = {"next": "xuôi", "prev": "ngược"}     # tên tiếng Việt để ghi ra bảng
+HET_DAP_AN = (PAD, SEP, NEXT, PREV)               # gặp một trong số này là hết câu trả lời
+ARM_NEW = 48                                      # số ký tự ARM sinh thêm sau câu lệnh
 
-def lev(a, b):
+
+def lev(a: Sequence, b: Sequence) -> int:
+    """Khoảng cách Levenshtein, quy hoạch động hai hàng."""
     prev = list(range(len(b) + 1))
     for i, ca in enumerate(a, 1):
         cur = [i]
@@ -30,42 +37,58 @@ def lev(a, b):
     return prev[-1]
 
 
-def answer(ids):
+def answer(ids: Sequence[int]) -> str:
+    """Cắt phần sinh ra tại ký hiệu đặc biệt đầu tiên rồi giải mã."""
     out = []
     for i in ids:
-        if i in (PAD, SEP, NEXT, PREV):
+        if i in HET_DAP_AN:
             break
         out.append(i)
     return decode(out).strip()
 
 
+def pair_queries(lines: List[str], pairs: Sequence[int], direction: str) -> Tuple[list, List[str]]:
+    """Cặp (câu i, câu i+1) → (danh sách câu hỏi, danh sách đáp án) theo hướng cần chấm."""
+    if direction == "next":                        # cho câu i, đoán câu i+1
+        return [("next", lines[i]) for i in pairs], [lines[i + 1] for i in pairs]
+    return [("prev", lines[i + 1]) for i in pairs], [lines[i] for i in pairs]   # ngược lại
+
+
+def _prompt_tokens(batch) -> List[List[int]]:
+    """[» hoặc «] + câu đã cho + | — phần mồi của một lô câu hỏi."""
+    return [[NEXT if d == "next" else PREV] + encode(given) + [SEP] for d, given in batch]
+
+
 @torch.no_grad()
 def ask(kind, model, queries, L, dev, steps=None, remasking="low_confidence", bs=64):
+    """Hỏi mô hình bằng câu lệnh; trả về danh sách câu trả lời theo đúng thứ tự queries."""
     res = []
     for a in range(0, len(queries), bs):
-        prompts = [encode(given) for _, given in queries[a:a + bs]]
-        tok = [[NEXT if d == "next" else PREV] + p + [SEP] for (d, _), p in zip(queries[a:a + bs], prompts)]
+        tok = _prompt_tokens(queries[a:a + bs])
         if kind == "mdm":
+            # đệm [MASK] tới độ dài L, mở mỗi bước một ô cho câu lệnh ngắn nhất trong lô
             x = torch.tensor([t + [MASK] * (L - len(t)) for t in tok], device=dev)
             n_mask = L - min(len(t) for t in tok)
             out, _ = mdm_generate(model, x, steps=steps or n_mask, remasking=remasking)
             res += [answer(out[j, len(t):].tolist()) for j, t in enumerate(tok)]
         else:
-            # gom theo độ dài câu lệnh để chạy theo lô
+            # ARM sinh tuần tự nên chạy từng câu một
             for t in tok:
-                out, _ = arm_generate(model, torch.tensor([t], device=dev), 48)
+                out, _ = arm_generate(model, torch.tensor([t], device=dev), ARM_NEW)
                 res.append(answer(out[0, len(t):].tolist()))
     return res
 
 
-def score(preds, golds):
-    em = sum(p == g for p, g in zip(preds, golds)) / len(golds)
-    ca = sum(max(0.0, 1 - lev(p, g) / len(g)) for p, g in zip(preds, golds)) / len(golds)
+def score(preds: Sequence[str], golds: Sequence[str]) -> Tuple[float, float]:
+    """(% khớp nguyên câu, % đúng ký tự), làm tròn một chữ số."""
+    n = len(golds)
+    em = sum(p == g for p, g in zip(preds, golds)) / n
+    ca = sum(max(0.0, 1 - lev(p, g) / len(g)) for p, g in zip(preds, golds)) / n
     return round(100 * em, 1), round(100 * ca, 1)
 
 
-def main():
-    ap = argparse.ArgumentParser()
+def _parse_args():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default="kieu", help="thư mục dữ liệu trong data/: kieu hoặc kieu400")
     ap.add_argument("--mdm", default=None, help="mặc định ckpt/<data>_mdm_m.pt")
     ap.add_argument("--arm", default=None, help="mặc định ckpt/<data>_arm_m.pt")
@@ -73,7 +96,21 @@ def main():
     ap.add_argument("--L", type=int, default=96)
     ap.add_argument("--only", choices=["mdm", "arm"], default=None,
                     help="chỉ chấm một mô hình; giữ nguyên dòng của mô hình kia trong e2_reversal.json")
-    a = ap.parse_args()
+    return ap.parse_args()
+
+
+def _giu_ket_qua_cu(out: Path, models: dict):
+    """Chế độ --only: đọc lại file cũ, bỏ các dòng của mô hình sắp chấm lại."""
+    if not out.exists():
+        return [], {}
+    old = json.loads(out.read_text(encoding="utf-8"))
+    table = [r for r in old["table"] if r["model"] not in models]
+    examples = {k: v for k, v in old["examples"].items() if k.split("|")[0] not in models}
+    return table, examples
+
+
+def main():
+    a = _parse_args()
     dev = default_device()
     a.mdm = a.mdm or str(ROOT / f"ckpt/{a.data}_mdm_m.pt")
     a.arm = a.arm or str(ROOT / f"ckpt/{a.data}_arm_m.pt")
@@ -85,26 +122,19 @@ def main():
     table, examples = [], {}
     if a.only:
         models = {k: v for k, v in models.items() if v[0] == a.only}
-        if out.exists():
-            old = json.loads(out.read_text(encoding="utf-8"))
-            table = [r for r in old["table"] if r["model"] not in models]
-            examples = {k: v for k, v in old["examples"].items() if k.split("|")[0] not in models}
+        table, examples = _giu_ket_qua_cu(out, models)
+
     for mname, (kind, path) in models.items():
         if not Path(path).exists():
             print("thiếu", path)
             continue
         model, _ = load(path, dev)
         for sname, pairs in sets.items():
-            for direction in ("next", "prev"):
-                if direction == "next":
-                    q = [("next", lines[i]) for i in pairs]
-                    gold = [lines[i + 1] for i in pairs]
-                else:
-                    q = [("prev", lines[i + 1]) for i in pairs]
-                    gold = [lines[i] for i in pairs]
+            for direction in DIRECTIONS:
+                q, gold = pair_queries(lines, pairs, direction)
                 pred = ask(kind, model, q, a.L, dev)
                 em, ca = score(pred, gold)
-                row = dict(model=mname, pairs=sname, direction="xuôi" if direction == "next" else "ngược",
+                row = dict(model=mname, pairs=sname, direction=TEN_HUONG[direction],
                            n=len(gold), exact_match=em, char_acc=ca)
                 table.append(row)
                 print(row, flush=True)
