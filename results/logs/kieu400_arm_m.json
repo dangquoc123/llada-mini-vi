@@ -1,0 +1,56 @@
+{
+ "name": "kieu400_arm_m",
+ "args": {
+  "kind": "arm",
+  "size": "m",
+  "task": "kieu400",
+  "name": null,
+  "steps": 4000,
+  "batch": 64,
+  "len": 96,
+  "lr": null,
+  "warmup": 200,
+  "wd": 0.1,
+  "eval_every": 1000,
+  "eval_windows": 128,
+  "eval_mc": 16,
+  "seed": 0,
+  "amp": "bf16",
+  "resume": true
+ },
+ "n_params": 6426880,
+ "log": [
+  {
+   "step": 1000,
+   "tokens": 6144000,
+   "flops": 236920504320000,
+   "train_bits": 0.14514661006858876,
+   "val_bits": 0.1674834498650506,
+   "sec": 278.4
+  },
+  {
+   "step": 2000,
+   "tokens": 12288000,
+   "flops": 473841008640000,
+   "train_bits": 0.10623924303339156,
+   "val_bits": 0.12196893752722845,
+   "sec": 560.5
+  },
+  {
+   "step": 3000,
+   "tokens": 18432000,
+   "flops": 710761512960000,
+   "train_bits": 0.09136232833502606,
+   "val_bits": 0.10778604762713437,
+   "sec": 846.9
+  },
+  {
+   "step": 4000,
+   "tokens": 24576000,
+   "flops": 947682017280000,
+   "train_bits": 0.08434568493889559,
+   "val_bits": 0.10034599155260446,
+   "sec": 1131.4
+  }
+ ]
+}

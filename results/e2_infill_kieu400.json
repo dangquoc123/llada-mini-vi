@@ -1,0 +1,517 @@
+{
+ "table": [
+  {
+   "model": "MDM (LLaDA)",
+   "mode": "biết độ dài",
+   "pairs": "test",
+   "direction": "xuôi",
+   "n": 399,
+   "exact_match": 86.5,
+   "char_acc": 96.2
+  },
+  {
+   "model": "MDM (LLaDA)",
+   "mode": "tự do",
+   "pairs": "test",
+   "direction": "xuôi",
+   "n": 399,
+   "exact_match": 82.2,
+   "char_acc": 94.3
+  },
+  {
+   "model": "ARM",
+   "mode": "tự do",
+   "pairs": "test",
+   "direction": "xuôi",
+   "n": 399,
+   "exact_match": 100.0,
+   "char_acc": 100.0
+  },
+  {
+   "model": "MDM (LLaDA)",
+   "mode": "biết độ dài",
+   "pairs": "test",
+   "direction": "ngược",
+   "n": 399,
+   "exact_match": 91.5,
+   "char_acc": 97.0
+  },
+  {
+   "model": "MDM (LLaDA)",
+   "mode": "tự do",
+   "pairs": "test",
+   "direction": "ngược",
+   "n": 399,
+   "exact_match": 92.7,
+   "char_acc": 97.3
+  },
+  {
+   "model": "MDM (LLaDA)",
+   "mode": "biết độ dài",
+   "pairs": "train",
+   "direction": "xuôi",
+   "n": 300,
+   "exact_match": 100.0,
+   "char_acc": 100.0
+  },
+  {
+   "model": "MDM (LLaDA)",
+   "mode": "tự do",
+   "pairs": "train",
+   "direction": "xuôi",
+   "n": 300,
+   "exact_match": 97.0,
+   "char_acc": 99.5
+  },
+  {
+   "model": "ARM",
+   "mode": "tự do",
+   "pairs": "train",
+   "direction": "xuôi",
+   "n": 300,
+   "exact_match": 100.0,
+   "char_acc": 100.0
+  },
+  {
+   "model": "MDM (LLaDA)",
+   "mode": "biết độ dài",
+   "pairs": "train",
+   "direction": "ngược",
+   "n": 300,
+   "exact_match": 93.0,
+   "char_acc": 98.1
+  },
+  {
+   "model": "MDM (LLaDA)",
+   "mode": "tự do",
+   "pairs": "train",
+   "direction": "ngược",
+   "n": 300,
+   "exact_match": 92.7,
+   "char_acc": 97.8
+  }
+ ],
+ "examples": {
+  "MDM (LLaDA)|biết độ dài|test|next": [
+   {
+    "cho": "trời xanh quen thói má hồng đánh ghen",
+    "dap_an": "cảo thơm lần giở trước đèn",
+    "dien": "cảo thơm lần giở trước đèn"
+   },
+   {
+    "cho": "cảo thơm lần giở trước đèn",
+    "dap_an": "phong tình cổ lục còn truyền sử xanh",
+    "dien": "phong tình cổ lục còn truyền sử xanh"
+   },
+   {
+    "cho": "phong tình cổ lục còn truyền sử xanh",
+    "dap_an": "rằng năm gia tĩnh triều minh",
+    "dien": "rằng năm gia tĩnh triều minh"
+   },
+   {
+    "cho": "rằng năm gia tĩnh triều minh",
+    "dap_an": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dien": "bốn phương phẳng lặng hai kinh vững vàng"
+   },
+   {
+    "cho": "có nhà viên ngoại họ vương",
+    "dap_an": "gia tư nghĩ cũng thường thường bực trung",
+    "dien": "gia tư nghĩ cũng thường thường bực trung"
+   },
+   {
+    "cho": "gia tư nghĩ cũng thường thường bực trung",
+    "dap_an": "một trai con thứ rốt lòng",
+    "dien": "một trai con thứ rốt lòng"
+   },
+   {
+    "cho": "mỗi người một vẻ mười phân vẹn mười",
+    "dap_an": "vân xem trang trọng khác vời",
+    "dien": "vân xem trang trọng khác vời"
+   },
+   {
+    "cho": "hoa ghen thua thắm liễu hờn kém xanh",
+    "dap_an": "một hai nghiêng nước nghiêng thành",
+    "dien": "một hai nghiêng nước nghiêng thành"
+   }
+  ],
+  "MDM (LLaDA)|tự do|test|next": [
+   {
+    "cho": "trời xanh quen thói má hồng đánh ghen",
+    "dap_an": "cảo thơm lần giở trước đèn",
+    "dien": "cảo thơm lần giở trước đèn"
+   },
+   {
+    "cho": "cảo thơm lần giở trước đèn",
+    "dap_an": "phong tình cổ lục còn truyền sử xanh",
+    "dien": "phong tình cổ lục còn truyền sử xanh"
+   },
+   {
+    "cho": "phong tình cổ lục còn truyền sử xanh",
+    "dap_an": "rằng năm gia tĩnh triều minh",
+    "dien": "rằng năm gia tĩnh triều minh"
+   },
+   {
+    "cho": "rằng năm gia tĩnh triều minh",
+    "dap_an": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dien": "bốn phương phẳng lặng hai kinh vững vàng"
+   },
+   {
+    "cho": "có nhà viên ngoại họ vương",
+    "dap_an": "gia tư nghĩ cũng thường thường bực trung",
+    "dien": "gia tư nghĩ cũng thường thường bực trung"
+   },
+   {
+    "cho": "gia tư nghĩ cũng thường thường bực trung",
+    "dap_an": "một trai con thứ rốt lòng",
+    "dien": "một trai con thứ rốt lòng"
+   },
+   {
+    "cho": "mỗi người một vẻ mười phân vẹn mười",
+    "dap_an": "vân xem trang trọng khác vời",
+    "dien": "vân xem trang trọng khác vời"
+   },
+   {
+    "cho": "hoa ghen thua thắm liễu hờn kém xanh",
+    "dap_an": "một hai nghiêng nước nghiêng thành",
+    "dien": "một hai nghiêng nước nghiêng thành"
+   }
+  ],
+  "ARM|tự do|test|next": [
+   {
+    "cho": "trời xanh quen thói má hồng đánh ghen",
+    "dap_an": "cảo thơm lần giở trước đèn",
+    "dien": "cảo thơm lần giở trước đèn"
+   },
+   {
+    "cho": "cảo thơm lần giở trước đèn",
+    "dap_an": "phong tình cổ lục còn truyền sử xanh",
+    "dien": "phong tình cổ lục còn truyền sử xanh"
+   },
+   {
+    "cho": "phong tình cổ lục còn truyền sử xanh",
+    "dap_an": "rằng năm gia tĩnh triều minh",
+    "dien": "rằng năm gia tĩnh triều minh"
+   },
+   {
+    "cho": "rằng năm gia tĩnh triều minh",
+    "dap_an": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dien": "bốn phương phẳng lặng hai kinh vững vàng"
+   },
+   {
+    "cho": "có nhà viên ngoại họ vương",
+    "dap_an": "gia tư nghĩ cũng thường thường bực trung",
+    "dien": "gia tư nghĩ cũng thường thường bực trung"
+   },
+   {
+    "cho": "gia tư nghĩ cũng thường thường bực trung",
+    "dap_an": "một trai con thứ rốt lòng",
+    "dien": "một trai con thứ rốt lòng"
+   },
+   {
+    "cho": "mỗi người một vẻ mười phân vẹn mười",
+    "dap_an": "vân xem trang trọng khác vời",
+    "dien": "vân xem trang trọng khác vời"
+   },
+   {
+    "cho": "hoa ghen thua thắm liễu hờn kém xanh",
+    "dap_an": "một hai nghiêng nước nghiêng thành",
+    "dien": "một hai nghiêng nước nghiêng thành"
+   }
+  ],
+  "MDM (LLaDA)|biết độ dài|test|prev": [
+   {
+    "cho": "cảo thơm lần giở trước đèn",
+    "dap_an": "trời xanh quen thói má hồng đánh ghen",
+    "dien": "trời xanh quen thói má hồng đánh ghen"
+   },
+   {
+    "cho": "phong tình cổ lục còn truyền sử xanh",
+    "dap_an": "cảo thơm lần giở trước đèn",
+    "dien": "cảo thơm lần giở trước đèn"
+   },
+   {
+    "cho": "rằng năm gia tĩnh triều minh",
+    "dap_an": "phong tình cổ lục còn truyền sử xanh",
+    "dien": "phong tình cổ lục còn truyền sử xanh"
+   },
+   {
+    "cho": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dap_an": "rằng năm gia tĩnh triều minh",
+    "dien": "rằng năm gia tĩnh triều minh"
+   },
+   {
+    "cho": "gia tư nghĩ cũng thường thường bực trung",
+    "dap_an": "có nhà viên ngoại họ vương",
+    "dien": "có nhà viên ngoại họ vương"
+   },
+   {
+    "cho": "một trai con thứ rốt lòng",
+    "dap_an": "gia tư nghĩ cũng thường thường bực trung",
+    "dien": "gia tư nghĩ cũng thường thường bực trung"
+   },
+   {
+    "cho": "vân xem trang trọng khác vời",
+    "dap_an": "mỗi người một vẻ mười phân vẹn mười",
+    "dien": "mỗi người một vẻ mười phân vẹn mười"
+   },
+   {
+    "cho": "một hai nghiêng nước nghiêng thành",
+    "dap_an": "hoa ghen thua thắm liễu hờn kém xanh",
+    "dien": "hoa ghen thua thắm liễu hờn kém xanh"
+   }
+  ],
+  "MDM (LLaDA)|tự do|test|prev": [
+   {
+    "cho": "cảo thơm lần giở trước đèn",
+    "dap_an": "trời xanh quen thói má hồng đánh ghen",
+    "dien": "trời xanh quen thói má hồng đánh ghen"
+   },
+   {
+    "cho": "phong tình cổ lục còn truyền sử xanh",
+    "dap_an": "cảo thơm lần giở trước đèn",
+    "dien": "cảo thơm lần giở trước đèn"
+   },
+   {
+    "cho": "rằng năm gia tĩnh triều minh",
+    "dap_an": "phong tình cổ lục còn truyền sử xanh",
+    "dien": "phong tình cổ lục còn truyền sử xanh"
+   },
+   {
+    "cho": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dap_an": "rằng năm gia tĩnh triều minh",
+    "dien": "rằng năm gia tĩnh triều minh"
+   },
+   {
+    "cho": "gia tư nghĩ cũng thường thường bực trung",
+    "dap_an": "có nhà viên ngoại họ vương",
+    "dien": "có nhà viên ngoại họ vương"
+   },
+   {
+    "cho": "một trai con thứ rốt lòng",
+    "dap_an": "gia tư nghĩ cũng thường thường bực trung",
+    "dien": "gia tư nghĩ cũng thường thường bực trung"
+   },
+   {
+    "cho": "vân xem trang trọng khác vời",
+    "dap_an": "mỗi người một vẻ mười phân vẹn mười",
+    "dien": "mỗi người một vẻ mười phân vẹn mười"
+   },
+   {
+    "cho": "một hai nghiêng nước nghiêng thành",
+    "dap_an": "hoa ghen thua thắm liễu hờn kém xanh",
+    "dien": "hoa ghen thua thắm liễu hờn kém xanh"
+   }
+  ],
+  "MDM (LLaDA)|biết độ dài|train|next": [
+   {
+    "cho": "trăm năm trong cõi người ta",
+    "dap_an": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dien": "chữ tài chữ mệnh khéo là ghét nhau"
+   },
+   {
+    "cho": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dap_an": "trải qua một cuộc bể dâu",
+    "dien": "trải qua một cuộc bể dâu"
+   },
+   {
+    "cho": "trải qua một cuộc bể dâu",
+    "dap_an": "những điều trông thấy mà đau đớn lòng",
+    "dien": "những điều trông thấy mà đau đớn lòng"
+   },
+   {
+    "cho": "những điều trông thấy mà đau đớn lòng",
+    "dap_an": "lạ gì bỉ sắc tư phong",
+    "dien": "lạ gì bỉ sắc tư phong"
+   },
+   {
+    "cho": "lạ gì bỉ sắc tư phong",
+    "dap_an": "trời xanh quen thói má hồng đánh ghen",
+    "dien": "trời xanh quen thói má hồng đánh ghen"
+   },
+   {
+    "cho": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dap_an": "có nhà viên ngoại họ vương",
+    "dien": "có nhà viên ngoại họ vương"
+   },
+   {
+    "cho": "một trai con thứ rốt lòng",
+    "dap_an": "vương quan là chữ nối dòng nho gia",
+    "dien": "vương quan là chữ nối dòng nho gia"
+   },
+   {
+    "cho": "vương quan là chữ nối dòng nho gia",
+    "dap_an": "đầu lòng hai ả tố nga",
+    "dien": "đầu lòng hai ả tố nga"
+   }
+  ],
+  "MDM (LLaDA)|tự do|train|next": [
+   {
+    "cho": "trăm năm trong cõi người ta",
+    "dap_an": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dien": "chữ tài chữ mệnh khéo là gự tôn"
+   },
+   {
+    "cho": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dap_an": "trải qua một cuộc bể dâu",
+    "dien": "trải qua một cuộc bể dâu"
+   },
+   {
+    "cho": "trải qua một cuộc bể dâu",
+    "dap_an": "những điều trông thấy mà đau đớn lòng",
+    "dien": "những điều trông thấy mà đau đớn lòng"
+   },
+   {
+    "cho": "những điều trông thấy mà đau đớn lòng",
+    "dap_an": "lạ gì bỉ sắc tư phong",
+    "dien": "lạ gì bỉ sắc tư phong"
+   },
+   {
+    "cho": "lạ gì bỉ sắc tư phong",
+    "dap_an": "trời xanh quen thói má hồng đánh ghen",
+    "dien": "trời xanh quen thói má hồng đánh ghen"
+   },
+   {
+    "cho": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dap_an": "có nhà viên ngoại họ vương",
+    "dien": "có nhà viên ngoại họ vương"
+   },
+   {
+    "cho": "một trai con thứ rốt lòng",
+    "dap_an": "vương quan là chữ nối dòng nho gia",
+    "dien": "vương quan là chữ nối dòng nho gia"
+   },
+   {
+    "cho": "vương quan là chữ nối dòng nho gia",
+    "dap_an": "đầu lòng hai ả tố nga",
+    "dien": "đầu lòng hai ả tố nga"
+   }
+  ],
+  "ARM|tự do|train|next": [
+   {
+    "cho": "trăm năm trong cõi người ta",
+    "dap_an": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dien": "chữ tài chữ mệnh khéo là ghét nhau"
+   },
+   {
+    "cho": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dap_an": "trải qua một cuộc bể dâu",
+    "dien": "trải qua một cuộc bể dâu"
+   },
+   {
+    "cho": "trải qua một cuộc bể dâu",
+    "dap_an": "những điều trông thấy mà đau đớn lòng",
+    "dien": "những điều trông thấy mà đau đớn lòng"
+   },
+   {
+    "cho": "những điều trông thấy mà đau đớn lòng",
+    "dap_an": "lạ gì bỉ sắc tư phong",
+    "dien": "lạ gì bỉ sắc tư phong"
+   },
+   {
+    "cho": "lạ gì bỉ sắc tư phong",
+    "dap_an": "trời xanh quen thói má hồng đánh ghen",
+    "dien": "trời xanh quen thói má hồng đánh ghen"
+   },
+   {
+    "cho": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dap_an": "có nhà viên ngoại họ vương",
+    "dien": "có nhà viên ngoại họ vương"
+   },
+   {
+    "cho": "một trai con thứ rốt lòng",
+    "dap_an": "vương quan là chữ nối dòng nho gia",
+    "dien": "vương quan là chữ nối dòng nho gia"
+   },
+   {
+    "cho": "vương quan là chữ nối dòng nho gia",
+    "dap_an": "đầu lòng hai ả tố nga",
+    "dien": "đầu lòng hai ả tố nga"
+   }
+  ],
+  "MDM (LLaDA)|biết độ dài|train|prev": [
+   {
+    "cho": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dap_an": "trăm năm trong cõi người ta",
+    "dien": "răm năm trong cõi người ta"
+   },
+   {
+    "cho": "trải qua một cuộc bể dâu",
+    "dap_an": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dien": "chữ tài chữ mệnh khéo là ghét nhau"
+   },
+   {
+    "cho": "những điều trông thấy mà đau đớn lòng",
+    "dap_an": "trải qua một cuộc bể dâu",
+    "dien": "trải qua một cuộc bể dâu"
+   },
+   {
+    "cho": "lạ gì bỉ sắc tư phong",
+    "dap_an": "những điều trông thấy mà đau đớn lòng",
+    "dien": "những điều trông thấy mà đau đớn lòng"
+   },
+   {
+    "cho": "trời xanh quen thói má hồng đánh ghen",
+    "dap_an": "lạ gì bỉ sắc tư phong",
+    "dien": "lạ gì bỉ sắc tư phong"
+   },
+   {
+    "cho": "có nhà viên ngoại họ vương",
+    "dap_an": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dien": "bốn phương phẳng lặng hai kinh vững vàng"
+   },
+   {
+    "cho": "vương quan là chữ nối dòng nho gia",
+    "dap_an": "một trai con thứ rốt lòng",
+    "dien": "một trai con thứ rốt lòng"
+   },
+   {
+    "cho": "đầu lòng hai ả tố nga",
+    "dap_an": "vương quan là chữ nối dòng nho gia",
+    "dien": "vương quan là chữ nối dòng nho gia"
+   }
+  ],
+  "MDM (LLaDA)|tự do|train|prev": [
+   {
+    "cho": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dap_an": "trăm năm trong cõi người ta",
+    "dien": "răm năm trong cõi người ta"
+   },
+   {
+    "cho": "trải qua một cuộc bể dâu",
+    "dap_an": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dien": "chữ tài chữ mệnh khéo là ghét nhau"
+   },
+   {
+    "cho": "những điều trông thấy mà đau đớn lòng",
+    "dap_an": "trải qua một cuộc bể dâu",
+    "dien": "trải qua một cuộc bể dâu"
+   },
+   {
+    "cho": "lạ gì bỉ sắc tư phong",
+    "dap_an": "những điều trông thấy mà đau đớn lòng",
+    "dien": "những điều trông thấy mà đau đớn lòng"
+   },
+   {
+    "cho": "trời xanh quen thói má hồng đánh ghen",
+    "dap_an": "lạ gì bỉ sắc tư phong",
+    "dien": "lạ gì bỉ sắc tư phong"
+   },
+   {
+    "cho": "có nhà viên ngoại họ vương",
+    "dap_an": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dien": "bốn phương phẳng lặng hai kinh vững vàng"
+   },
+   {
+    "cho": "vương quan là chữ nối dòng nho gia",
+    "dap_an": "một trai con thứ rốt lòng",
+    "dien": "một trai con thứ rốt lòng"
+   },
+   {
+    "cho": "đầu lòng hai ả tố nga",
+    "dap_an": "vương quan là chữ nối dòng nho gia",
+    "dien": "vương quan là chữ nối dòng nho gia"
+   }
+  ]
+ },
+ "free_slot": 40
+}

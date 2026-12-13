@@ -1,0 +1,313 @@
+{
+ "args": {
+  "mdm": "/Users/toanquoc/Documents/mathForML/HTTM_CK_Nhom19/llada-mini-vi/ckpt/wiki_mdm_l.pt",
+  "judge": "/Users/toanquoc/Documents/mathForML/HTTM_CK_Nhom19/llada-mini-vi/ckpt/wiki_arm_l.pt",
+  "n": 128,
+  "prompt": 64,
+  "gen": 64
+ },
+ "rows": [
+  {
+   "method": "văn bản thật (test)",
+   "nfe": 0,
+   "judge_bits": 1.736,
+   "valid_syl": 98.1,
+   "distinct2": 99.3,
+   "sec_per_batch": 0.0,
+   "kind": "ref"
+  },
+  {
+   "method": "ARM tham lam",
+   "nfe": 64,
+   "judge_bits": 0.722,
+   "valid_syl": 99.9,
+   "distinct2": 84.5,
+   "sec_per_batch": 0.1,
+   "kind": "arm"
+  },
+  {
+   "method": "MDM random 1 khối 8 bước",
+   "nfe": 8,
+   "judge_bits": 3.014,
+   "valid_syl": 92.0,
+   "distinct2": 99.5,
+   "sec_per_batch": 3.42,
+   "kind": "mdm",
+   "remasking": "random",
+   "block": 64,
+   "steps": 8
+  },
+  {
+   "method": "MDM random 1 khối 16 bước",
+   "nfe": 16,
+   "judge_bits": 2.484,
+   "valid_syl": 96.7,
+   "distinct2": 99.1,
+   "sec_per_batch": 6.96,
+   "kind": "mdm",
+   "remasking": "random",
+   "block": 64,
+   "steps": 16
+  },
+  {
+   "method": "MDM random 1 khối 32 bước",
+   "nfe": 32,
+   "judge_bits": 2.204,
+   "valid_syl": 98.6,
+   "distinct2": 99.2,
+   "sec_per_batch": 14.26,
+   "kind": "mdm",
+   "remasking": "random",
+   "block": 64,
+   "steps": 32
+  },
+  {
+   "method": "MDM random 1 khối 64 bước",
+   "nfe": 64,
+   "judge_bits": 2.016,
+   "valid_syl": 99.9,
+   "distinct2": 98.9,
+   "sec_per_batch": 28.95,
+   "kind": "mdm",
+   "remasking": "random",
+   "block": 64,
+   "steps": 64
+  },
+  {
+   "method": "MDM random khối 16 8 bước",
+   "nfe": 8,
+   "judge_bits": 5.663,
+   "valid_syl": 85.6,
+   "distinct2": 88.1,
+   "sec_per_batch": 3.23,
+   "kind": "mdm",
+   "remasking": "random",
+   "block": 16,
+   "steps": 8
+  },
+  {
+   "method": "MDM random khối 16 16 bước",
+   "nfe": 16,
+   "judge_bits": 3.653,
+   "valid_syl": 89.8,
+   "distinct2": 98.6,
+   "sec_per_batch": 6.9,
+   "kind": "mdm",
+   "remasking": "random",
+   "block": 16,
+   "steps": 16
+  },
+  {
+   "method": "MDM random khối 16 32 bước",
+   "nfe": 32,
+   "judge_bits": 2.574,
+   "valid_syl": 95.0,
+   "distinct2": 99.5,
+   "sec_per_batch": 14.24,
+   "kind": "mdm",
+   "remasking": "random",
+   "block": 16,
+   "steps": 32
+  },
+  {
+   "method": "MDM random khối 16 64 bước",
+   "nfe": 64,
+   "judge_bits": 2.102,
+   "valid_syl": 99.8,
+   "distinct2": 99.1,
+   "sec_per_batch": 28.85,
+   "kind": "mdm",
+   "remasking": "random",
+   "block": 16,
+   "steps": 64
+  },
+  {
+   "method": "MDM low_confidence 1 khối 8 bước",
+   "nfe": 8,
+   "judge_bits": 4.711,
+   "valid_syl": 85.0,
+   "distinct2": 95.8,
+   "sec_per_batch": 3.22,
+   "kind": "mdm",
+   "remasking": "low_confidence",
+   "block": 64,
+   "steps": 8
+  },
+  {
+   "method": "MDM low_confidence 1 khối 16 bước",
+   "nfe": 16,
+   "judge_bits": 4.112,
+   "valid_syl": 87.1,
+   "distinct2": 89.6,
+   "sec_per_batch": 6.85,
+   "kind": "mdm",
+   "remasking": "low_confidence",
+   "block": 64,
+   "steps": 16
+  },
+  {
+   "method": "MDM low_confidence 1 khối 32 bước",
+   "nfe": 32,
+   "judge_bits": 3.185,
+   "valid_syl": 90.4,
+   "distinct2": 88.6,
+   "sec_per_batch": 14.12,
+   "kind": "mdm",
+   "remasking": "low_confidence",
+   "block": 64,
+   "steps": 32
+  },
+  {
+   "method": "MDM low_confidence 1 khối 64 bước",
+   "nfe": 64,
+   "judge_bits": 1.975,
+   "valid_syl": 100.0,
+   "distinct2": 45.1,
+   "sec_per_batch": 28.76,
+   "kind": "mdm",
+   "remasking": "low_confidence",
+   "block": 64,
+   "steps": 64
+  },
+  {
+   "method": "MDM low_confidence khối 16 8 bước",
+   "nfe": 8,
+   "judge_bits": 5.882,
+   "valid_syl": 81.7,
+   "distinct2": 78.6,
+   "sec_per_batch": 3.18,
+   "kind": "mdm",
+   "remasking": "low_confidence",
+   "block": 16,
+   "steps": 8
+  },
+  {
+   "method": "MDM low_confidence khối 16 16 bước",
+   "nfe": 16,
+   "judge_bits": 4.74,
+   "valid_syl": 85.2,
+   "distinct2": 96.2,
+   "sec_per_batch": 6.81,
+   "kind": "mdm",
+   "remasking": "low_confidence",
+   "block": 16,
+   "steps": 16
+  },
+  {
+   "method": "MDM low_confidence khối 16 32 bước",
+   "nfe": 32,
+   "judge_bits": 3.313,
+   "valid_syl": 86.0,
+   "distinct2": 94.3,
+   "sec_per_batch": 14.07,
+   "kind": "mdm",
+   "remasking": "low_confidence",
+   "block": 16,
+   "steps": 32
+  },
+  {
+   "method": "MDM low_confidence khối 16 64 bước",
+   "nfe": 64,
+   "judge_bits": 1.987,
+   "valid_syl": 99.9,
+   "distinct2": 75.1,
+   "sec_per_batch": 28.58,
+   "kind": "mdm",
+   "remasking": "low_confidence",
+   "block": 16,
+   "steps": 64
+  }
+ ],
+ "samples": {
+  "văn bản thật (test)": [
+   "lo lắng về hạnh phúc của tâm hồn họ niềm tin của sokrates về sự ",
+   " đường tiếp tuyến tại bất kỳ điểm nào của đồ thị khoảng cách thờ",
+   "m đến cuối năm bang sau cùng phê chuẩn vào đầu năm các điều khoả"
+  ],
+  "ARM tham lam": [
+   "thiết để thay thế cho các chính sách của chính phủ cách mạng lâm",
+   " số ngôn ngữ chính thức của ngôn ngữ thuộc ngữ hệ nam á theo tiế",
+   "m và vào năm và trở thành một trong những nhà thám hiểm người hà"
+  ],
+  "MDM random 1 khối 8 bước": [
+   "không thay tinn trơng ở đã thao  oại động đã đã biết thng như th",
+   " chấa ở thứ cha ở đồng cằng thức cộng đồng thương từ nó nên đản ",
+   "m thiên tà nên trong các chỉ là tông thể thiên ở và ở công zh th"
+  ],
+  "MDM random 1 khối 16 bước": [
+   "có thể tại tinn trong thực thành pháp dân đến thế và tinh tin th",
+   " công có thường ở là động từ tại cũng công thường và  phá hiện t",
+   "m trong tháng thể nó thế cọc và theo theo toàn khác cho công như"
+  ],
+  "MDM random 1 khối 32 bước": [
+   "đồng không khác không thể chỉ có thực đến tại thể trong trong th",
+   " số thấy có thể không đồng trong hình công thương thể có thể thế",
+   "m tính ở đông thể là tên khi và tăng thể trên và trong không có "
+  ],
+  "MDM random 1 khối 64 bước": [
+   "là không lớn thực hiện không thể thứ hơn không tin trong công th",
+   " động và có thể cũng có đó là điện và thể nó có thể cũng như là ",
+   "m hình trong thác đó có thể tại trên theo và các trên có thể có "
+  ],
+  "MDM random khối 16 8 bước": [
+   "th  ở ting ở ở thnn  ở và   ở  thần   và thn và c n ở   ở ở  và ",
+   " chng ở   ở cà  zh  ở chn chi   thnn và ở    và thac là    và th",
+   "m thá  ha   và  thn ở a ở   và thung   và  ở   thn  aa ở a a a  "
+  ],
+  "MDM random khối 16 16 bước": [
+   "như ở chỉ hn là zh  con  ông th rằng đồng và là tíng như cà   th",
+   " công là thườnn từ đến đơn ở ở tíng là  và tiến từ chông thể  th",
+   "m thái cha zh ở thứ  ann và  thái chiếm tế tho thần tha  trong t"
+  ],
+  "MDM random khối 16 32 bước": [
+   "không thái tinn khác nhán  công là và tính  tế  iới  thức an zh ",
+   " cũng như trong thế gian và thế kỷ  không ông ở thường thư thế t",
+   "m theo các và thành phố cho đến thnh viên nó từ zh là nó thuyền "
+  ],
+  "MDM random khối 16 64 bước": [
+   "trong trên và thay trong không thể có thể thế thực hiện đến và t",
+   " động cũng công của theo không thể tại các công thể thế không th",
+   "m theo thế có thể của công công ty là công ty thuyết trong các t"
+  ],
+  "MDM low_confidence 1 khối 8 bước": [
+   "thứ  và  cái các  thn cho  có  ch  là  và  chỉ  và  cha  và  nha",
+   " con  cà  oại còn  của  cà  và  chn cha còn  của  cáa  nài cha t",
+   "m còn  của khn  của tôn  của ban  và  th ng  tên  và  thn của  t"
+  ],
+  "MDM low_confidence 1 khối 16 bước": [
+   "thứ  của các  cáa cạn  và  các thể  của các  chỉ  của các  cáa n",
+   " các  của cho  ló  của các  tại cha của các  của các  đồng của  ",
+   "m còn  của tôn  của côn  và  năm  và  nha  và  cáa  là  và   và "
+  ],
+  "MDM low_confidence 1 khối 32 bước": [
+   "thứ  hai cũng thư thế các  với cũng thư cái các  một động của th",
+   " cảm các  với cũng thư cái các  họi của các  với cũng thư của th",
+   "m các động dên của các  một động dên của các  một động của cha c"
+  ],
+  "MDM low_confidence 1 khối 64 bước": [
+   "thì các cho thế với các của các thể của các thể của các thể cho ",
+   " các cho các các thể của các thể của các thể cho các thể cho thể",
+   "m của các thể của một của các thể của một của thổ của tên của th"
+  ],
+  "MDM low_confidence khối 16 8 bước": [
+   "thn  và  và   tháo  và   và  và cht  và   và   thán  và  thi   t",
+   " chn  và   và  thần  và  chn  theo  và   và  và chn  và   và   t",
+   "m chn  và  chn  chn  và  cha    chn  và  và    thần  và  chn  th"
+  ],
+  "MDM low_confidence khối 16 16 bước": [
+   "thứ  thn thể  thao  vế  của chn đản  là  là   theo  đà  và   và ",
+   " các  cáa cho  các các  cáa cha các  là  là   theo  là  là  cáa ",
+   "m chn  cha  và  cho  là  là   ở khn  là  là   ở cên  nam cha thế"
+  ],
+  "MDM low_confidence khối 16 32 bước": [
+   "thứ  các sinh theo  họi của cáa các  của các  theo  của các cho ",
+   " cái còn  của  tháng năm của thái nha  cáa sinh thế  iới của thá",
+   "m của đông nên thàng thố tại thuật của các  nhm của  cáa sinh th"
+  ],
+  "MDM low_confidence khối 16 64 bước": [
+   "thì các thể của các thể của các động của các như thể của các nha",
+   " lần của các thành phố cho thế trong một các thành phố của các t",
+   "m của thế của thành phố của các động dân của thái gian đại của c"
+  ]
+ }
+}

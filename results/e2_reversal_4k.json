@@ -1,0 +1,406 @@
+{
+ "table": [
+  {
+   "model": "MDM (LLaDA)",
+   "pairs": "test",
+   "direction": "xuôi",
+   "n": 1626,
+   "exact_match": 0.0,
+   "char_acc": 21.8
+  },
+  {
+   "model": "MDM (LLaDA)",
+   "pairs": "test",
+   "direction": "ngược",
+   "n": 1626,
+   "exact_match": 0.0,
+   "char_acc": 23.0
+  },
+  {
+   "model": "MDM (LLaDA)",
+   "pairs": "train",
+   "direction": "xuôi",
+   "n": 300,
+   "exact_match": 0.0,
+   "char_acc": 21.4
+  },
+  {
+   "model": "MDM (LLaDA)",
+   "pairs": "train",
+   "direction": "ngược",
+   "n": 300,
+   "exact_match": 0.0,
+   "char_acc": 23.0
+  },
+  {
+   "model": "ARM",
+   "pairs": "test",
+   "direction": "xuôi",
+   "n": 1626,
+   "exact_match": 99.6,
+   "char_acc": 99.8
+  },
+  {
+   "model": "ARM",
+   "pairs": "test",
+   "direction": "ngược",
+   "n": 1626,
+   "exact_match": 0.0,
+   "char_acc": 18.6
+  },
+  {
+   "model": "ARM",
+   "pairs": "train",
+   "direction": "xuôi",
+   "n": 300,
+   "exact_match": 100.0,
+   "char_acc": 100.0
+  },
+  {
+   "model": "ARM",
+   "pairs": "train",
+   "direction": "ngược",
+   "n": 300,
+   "exact_match": 99.7,
+   "char_acc": 99.8
+  }
+ ],
+ "examples": {
+  "MDM (LLaDA)|test|next": [
+   {
+    "hoi": "những điều trông thấy mà đau đớn lòng",
+    "dap_an": "lạ gì bỉ sắc tư phong",
+    "tra_loi": "khi bên đâu mới đâu"
+   },
+   {
+    "hoi": "rằng năm gia tĩnh triều minh",
+    "dap_an": "bốn phương phẳng lặng hai kinh vững vàng",
+    "tra_loi": "đêm thì vội mới năm xa"
+   },
+   {
+    "hoi": "có nhà viên ngoại họ vương",
+    "dap_an": "gia tư nghĩ cũng thường thường bực trung",
+    "tra_loi": "hỏi non lại một hai đàn"
+   },
+   {
+    "hoi": "gia tư nghĩ cũng thường thường bực trung",
+    "dap_an": "một trai con thứ rốt lòng",
+    "tra_loi": "lại lên còn một ra gần"
+   },
+   {
+    "hoi": "đầu lòng hai ả tố nga",
+    "dap_an": "thúy kiều là chị em là thúy vân",
+    "tra_loi": "một nào xa"
+   },
+   {
+    "hoi": "mai cốt cách tuyết tinh thần",
+    "dap_an": "mỗi người một vẻ mười phân vẹn mười",
+    "tra_loi": "hai non còn mới vui gần"
+   },
+   {
+    "hoi": "mỗi người một vẻ mười phân vẹn mười",
+    "dap_an": "vân xem trang trọng khác vời",
+    "tra_loi": "khi thì với một lời"
+   },
+   {
+    "hoi": "hoa cười ngọc thốt đoan trang",
+    "dap_an": "mây thua nước tóc tuyết nhường màu da",
+    "tra_loi": "hỏi yên mới một một đàn"
+   }
+  ],
+  "MDM (LLaDA)|test|prev": [
+   {
+    "hoi": "lạ gì bỉ sắc tư phong",
+    "dap_an": "những điều trông thấy mà đau đớn lòng",
+    "tra_loi": "lời còn đôi một mà ra"
+   },
+   {
+    "hoi": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dap_an": "rằng năm gia tĩnh triều minh",
+    "tra_loi": "khi con lại một sinh"
+   },
+   {
+    "hoi": "gia tư nghĩ cũng thường thường bực trung",
+    "dap_an": "có nhà viên ngoại họ vương",
+    "tra_loi": "lại lên còn một ra gần"
+   },
+   {
+    "hoi": "một trai con thứ rốt lòng",
+    "dap_an": "gia tư nghĩ cũng thường thường bực trung",
+    "tra_loi": "khi non lại nức mà tay"
+   },
+   {
+    "hoi": "thúy kiều là chị em là thúy vân",
+    "dap_an": "đầu lòng hai ả tố nga",
+    "tra_loi": ""
+   },
+   {
+    "hoi": "mỗi người một vẻ mười phân vẹn mười",
+    "dap_an": "mai cốt cách tuyết tinh thần",
+    "tra_loi": "khi thì với một lời"
+   },
+   {
+    "hoi": "vân xem trang trọng khác vời",
+    "dap_an": "mỗi người một vẻ mười phân vẹn mười",
+    "tra_loi": "nỗi non còn t"
+   },
+   {
+    "hoi": "mây thua nước tóc tuyết nhường màu da",
+    "dap_an": "hoa cười ngọc thốt đoan trang",
+    "tra_loi": "lại còn còn cho xa"
+   }
+  ],
+  "MDM (LLaDA)|train|next": [
+   {
+    "hoi": "trăm năm trong cõi người ta",
+    "dap_an": "chữ tài chữ mệnh khéo là ghét nhau",
+    "tra_loi": "đem còn lại cho xa"
+   },
+   {
+    "hoi": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dap_an": "trải qua một cuộc bể dâu",
+    "tra_loi": "khi còn mới n"
+   },
+   {
+    "hoi": "trải qua một cuộc bể dâu",
+    "dap_an": "những điều trông thấy mà đau đớn lòng",
+    "tra_loi": "đàn còn lại cầu xa"
+   },
+   {
+    "hoi": "lạ gì bỉ sắc tư phong",
+    "dap_an": "trời xanh quen thói má hồng đánh ghen",
+    "tra_loi": "khi con với bức mà ra"
+   },
+   {
+    "hoi": "trời xanh quen thói má hồng đánh ghen",
+    "dap_an": "cảo thơm lần giở trước đèn",
+    "tra_loi": "lại còn mới mới vàng"
+   },
+   {
+    "hoi": "cảo thơm lần giở trước đèn",
+    "dap_an": "phong tình cổ lục còn truyền sử xanh",
+    "tra_loi": "nỗi còn còn thế tay"
+   },
+   {
+    "hoi": "phong tình cổ lục còn truyền sử xanh",
+    "dap_an": "rằng năm gia tĩnh triều minh",
+    "tra_loi": "lầu xa"
+   },
+   {
+    "hoi": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dap_an": "có nhà viên ngoại họ vương",
+    "tra_loi": "vội nhà vội một mà sao"
+   }
+  ],
+  "MDM (LLaDA)|train|prev": [
+   {
+    "hoi": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dap_an": "trăm năm trong cõi người ta",
+    "tra_loi": "khi còn mới n"
+   },
+   {
+    "hoi": "trải qua một cuộc bể dâu",
+    "dap_an": "chữ tài chữ mệnh khéo là ghét nhau",
+    "tra_loi": "lại còn còn một sau"
+   },
+   {
+    "hoi": "những điều trông thấy mà đau đớn lòng",
+    "dap_an": "trải qua một cuộc bể dâu",
+    "tra_loi": "khi bên đâu mới đâu"
+   },
+   {
+    "hoi": "trời xanh quen thói má hồng đánh ghen",
+    "dap_an": "lạ gì bỉ sắc tư phong",
+    "tra_loi": "lại còn mới mới vàng"
+   },
+   {
+    "hoi": "cảo thơm lần giở trước đèn",
+    "dap_an": "trời xanh quen thói má hồng đánh ghen",
+    "tra_loi": "nỗi còn còn thế tay"
+   },
+   {
+    "hoi": "phong tình cổ lục còn truyền sử xanh",
+    "dap_an": "cảo thơm lần giở trước đèn",
+    "tra_loi": "lầu xa"
+   },
+   {
+    "hoi": "rằng năm gia tĩnh triều minh",
+    "dap_an": "phong tình cổ lục còn truyền sử xanh",
+    "tra_loi": "đêm thì vội mới năm xa"
+   },
+   {
+    "hoi": "có nhà viên ngoại họ vương",
+    "dap_an": "bốn phương phẳng lặng hai kinh vững vàng",
+    "tra_loi": "hỏi non lại một hai đàn"
+   }
+  ],
+  "ARM|test|next": [
+   {
+    "hoi": "những điều trông thấy mà đau đớn lòng",
+    "dap_an": "lạ gì bỉ sắc tư phong",
+    "tra_loi": "lạ gì bỉ sắc tư phong"
+   },
+   {
+    "hoi": "rằng năm gia tĩnh triều minh",
+    "dap_an": "bốn phương phẳng lặng hai kinh vững vàng",
+    "tra_loi": "bốn phương phẳng lặng hai kinh vững vàng"
+   },
+   {
+    "hoi": "có nhà viên ngoại họ vương",
+    "dap_an": "gia tư nghĩ cũng thường thường bực trung",
+    "tra_loi": "gia tư nghĩ cũng thường thường bực trung"
+   },
+   {
+    "hoi": "gia tư nghĩ cũng thường thường bực trung",
+    "dap_an": "một trai con thứ rốt lòng",
+    "tra_loi": "một trai con thứ rốt lòng"
+   },
+   {
+    "hoi": "đầu lòng hai ả tố nga",
+    "dap_an": "thúy kiều là chị em là thúy vân",
+    "tra_loi": "thúy kiều là chị em là thúy vân"
+   },
+   {
+    "hoi": "mai cốt cách tuyết tinh thần",
+    "dap_an": "mỗi người một vẻ mười phân vẹn mười",
+    "tra_loi": "mỗi người một vẻ mười phân vẹn mười"
+   },
+   {
+    "hoi": "mỗi người một vẻ mười phân vẹn mười",
+    "dap_an": "vân xem trang trọng khác vời",
+    "tra_loi": "vân xem trang trọng khác vời"
+   },
+   {
+    "hoi": "hoa cười ngọc thốt đoan trang",
+    "dap_an": "mây thua nước tóc tuyết nhường màu da",
+    "tra_loi": "mây thua nước tóc tuyết nhường màu da"
+   }
+  ],
+  "ARM|test|prev": [
+   {
+    "hoi": "lạ gì bỉ sắc tư phong",
+    "dap_an": "những điều trông thấy mà đau đớn lòng",
+    "tra_loi": "trời xanh quen thói má hồng đánh ghen"
+   },
+   {
+    "hoi": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dap_an": "rằng năm gia tĩnh triều minh",
+    "tra_loi": "có nhà viên ngoại họ vương"
+   },
+   {
+    "hoi": "gia tư nghĩ cũng thường thường bực trung",
+    "dap_an": "có nhà viên ngoại họ vương",
+    "tra_loi": "cho cam rút đã dài thưa"
+   },
+   {
+    "hoi": "một trai con thứ rốt lòng",
+    "dap_an": "gia tư nghĩ cũng thường thường bực trung",
+    "tra_loi": "vương quan là chữ nối dòng nho gia"
+   },
+   {
+    "hoi": "thúy kiều là chị em là thúy vân",
+    "dap_an": "đầu lòng hai ả tố nga",
+    "tra_loi": "phong trần chịu đã ê chề"
+   },
+   {
+    "hoi": "mỗi người một vẻ mười phân vẹn mười",
+    "dap_an": "mai cốt cách tuyết tinh thần",
+    "tra_loi": "vân xem trang trọng khác vời"
+   },
+   {
+    "hoi": "vân xem trang trọng khác vời",
+    "dap_an": "mỗi người một vẻ mười phân vẹn mười",
+    "tra_loi": "khuôn trăng đầy đặn nét ngài nở nang"
+   },
+   {
+    "hoi": "mây thua nước tóc tuyết nhường màu da",
+    "dap_an": "hoa cười ngọc thốt đoan trang",
+    "tra_loi": "lòng còn gửi áng mây vàng"
+   }
+  ],
+  "ARM|train|next": [
+   {
+    "hoi": "trăm năm trong cõi người ta",
+    "dap_an": "chữ tài chữ mệnh khéo là ghét nhau",
+    "tra_loi": "chữ tài chữ mệnh khéo là ghét nhau"
+   },
+   {
+    "hoi": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dap_an": "trải qua một cuộc bể dâu",
+    "tra_loi": "trải qua một cuộc bể dâu"
+   },
+   {
+    "hoi": "trải qua một cuộc bể dâu",
+    "dap_an": "những điều trông thấy mà đau đớn lòng",
+    "tra_loi": "những điều trông thấy mà đau đớn lòng"
+   },
+   {
+    "hoi": "lạ gì bỉ sắc tư phong",
+    "dap_an": "trời xanh quen thói má hồng đánh ghen",
+    "tra_loi": "trời xanh quen thói má hồng đánh ghen"
+   },
+   {
+    "hoi": "trời xanh quen thói má hồng đánh ghen",
+    "dap_an": "cảo thơm lần giở trước đèn",
+    "tra_loi": "cảo thơm lần giở trước đèn"
+   },
+   {
+    "hoi": "cảo thơm lần giở trước đèn",
+    "dap_an": "phong tình cổ lục còn truyền sử xanh",
+    "tra_loi": "phong tình cổ lục còn truyền sử xanh"
+   },
+   {
+    "hoi": "phong tình cổ lục còn truyền sử xanh",
+    "dap_an": "rằng năm gia tĩnh triều minh",
+    "tra_loi": "rằng năm gia tĩnh triều minh"
+   },
+   {
+    "hoi": "bốn phương phẳng lặng hai kinh vững vàng",
+    "dap_an": "có nhà viên ngoại họ vương",
+    "tra_loi": "có nhà viên ngoại họ vương"
+   }
+  ],
+  "ARM|train|prev": [
+   {
+    "hoi": "chữ tài chữ mệnh khéo là ghét nhau",
+    "dap_an": "trăm năm trong cõi người ta",
+    "tra_loi": "trăm năm trong cõi người ta"
+   },
+   {
+    "hoi": "trải qua một cuộc bể dâu",
+    "dap_an": "chữ tài chữ mệnh khéo là ghét nhau",
+    "tra_loi": "chữ tài chữ mệnh khéo là ghét nhau"
+   },
+   {
+    "hoi": "những điều trông thấy mà đau đớn lòng",
+    "dap_an": "trải qua một cuộc bể dâu",
+    "tra_loi": "trải qua một cuộc bể dâu"
+   },
+   {
+    "hoi": "trời xanh quen thói má hồng đánh ghen",
+    "dap_an": "lạ gì bỉ sắc tư phong",
+    "tra_loi": "lạ gì bỉ sắc tư phong"
+   },
+   {
+    "hoi": "cảo thơm lần giở trước đèn",
+    "dap_an": "trời xanh quen thói má hồng đánh ghen",
+    "tra_loi": "trời xanh quen thói má hồng đánh ghen"
+   },
+   {
+    "hoi": "phong tình cổ lục còn truyền sử xanh",
+    "dap_an": "cảo thơm lần giở trước đèn",
+    "tra_loi": "cảo thơm lần giở trước đèn"
+   },
+   {
+    "hoi": "rằng năm gia tĩnh triều minh",
+    "dap_an": "phong tình cổ lục còn truyền sử xanh",
+    "tra_loi": "phong tình cổ lục còn truyền sử xanh"
+   },
+   {
+    "hoi": "có nhà viên ngoại họ vương",
+    "dap_an": "bốn phương phẳng lặng hai kinh vững vàng",
+    "tra_loi": "bốn phương phẳng lặng hai kinh vững vàng"
+   }
+  ]
+ }
+}

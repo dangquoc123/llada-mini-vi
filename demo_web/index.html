@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhóm 19</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --ink: #1d1d1f;
+    --sub: #6e6e73;
+    --hair: #d2d2d7;
+    --fill: #e8e8ed;
+    --blue: #0071e3;
+    --blue-soft: #e8f1fc;
+    --green: #248a3d;
+    --green-soft: #e3f5e8;
+    --red: #d70015;
+    --red-soft: #fdeaec;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    --display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    --mono: "SF Mono", ui-monospace, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  body { font: 15px/1.47 var(--sans); letter-spacing: -0.01em; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 36px 28px 64px; }
+
+  .top { display: flex; align-items: flex-end; gap: 16px; margin-bottom: 22px; }
+  .top h1 { margin: 0; font: 700 34px/1.1 var(--display); letter-spacing: -0.025em; }
+  .top p { margin: 4px 0 0; color: var(--sub); font-size: 15px; }
+  .top .r { margin-left: auto; color: var(--sub); font-size: 13px; padding-bottom: 4px; }
+
+  .card { background: var(--card); border-radius: 18px; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 24px rgba(0,0,0,.05); }
+
+  .ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; padding: 16px 20px; margin-bottom: 18px; }
+  .field { display: flex; align-items: center; gap: 10px; }
+  .field > label { color: var(--sub); font-size: 13px; }
+  .seg { display: inline-flex; background: var(--fill); border-radius: 9px; padding: 2px; }
+  .opt { cursor: pointer; padding: 4px 12px; border-radius: 7px; font-size: 13px; color: var(--ink); user-select: none;
+         transition: background .15s, box-shadow .15s; }
+  .opt.on { background: var(--card); font-weight: 600; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04); }
+  .stepper { display: inline-flex; align-items: center; background: var(--fill); border-radius: 9px; padding: 2px; }
+  .arr { cursor: pointer; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 7px;
+         color: var(--ink); font-size: 16px; user-select: none; }
+  .arr:hover { background: rgba(0,0,0,.06); }
+  .num { font: 600 14px var(--sans); width: 3em; border: 0; background: var(--card); border-radius: 6px; text-align: center;
+         padding: 4px 0; color: var(--ink); outline: none; }
+  .num:focus { box-shadow: 0 0 0 3px rgba(0,113,227,.3); }
+  .of { color: var(--sub); font-size: 13px; }
+  .ghost { cursor: pointer; color: var(--blue); font-size: 13px; }
+  .ghost:hover { text-decoration: underline; }
+  button.go { margin-left: auto; font: 500 15px var(--sans); background: var(--blue); color: #fff; border: 0;
+              border-radius: 980px; padding: 8px 24px; cursor: pointer; transition: background .15s, transform .1s; }
+  button.go:hover { background: #0077ed; }
+  button.go:active { transform: scale(.97); }
+  button.go:disabled { opacity: .5; cursor: wait; }
+
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 18px; align-items: start; }
+  .poem { padding: 26px 28px 22px; }
+  .ln { font-size: 12px; font-weight: 600; color: var(--sub); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 10px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 3px; margin-bottom: 26px; min-height: 40px; }
+  .w { display: flex; gap: 3px; }
+  .c { width: 25px; height: 38px; position: relative; display: grid; place-items: center; border-radius: 7px;
+       font: 500 19px var(--sans); transition: background .2s, color .2s; }
+  .c .ch { line-height: 1; }
+  .c.slot { background: #fafafc; box-shadow: inset 0 0 0 1px var(--hair); }
+  .c.m { background: var(--fill); box-shadow: none; }
+  .c.sep { color: var(--sub); }
+  .c.new { background: var(--blue-soft); color: var(--blue); box-shadow: inset 0 0 0 1.5px var(--blue); }
+  .c.spill { background: transparent; box-shadow: inset 0 0 0 1px #ececf0; color: #b8b8bf; }
+  .c.sp { width: 10px; background: transparent !important; box-shadow: none !important; }
+  .given-text { font: 500 24px/1.4 var(--display); letter-spacing: -0.01em; margin: 0 0 26px; min-height: 40px; }
+  .c .o { position: absolute; top: 41px; font: 600 9px var(--sans); font-variant-numeric: tabular-nums; color: var(--blue); display: none; }
+  .show-order .row { row-gap: 20px; }
+  .show-order .c .o { display: block; }
+
+  .bar { display: flex; align-items: center; gap: 14px; padding-top: 16px; border-top: 1px solid #ececf0; }
+  .bar[hidden] { display: none; }
+  .bar .k { font: 600 13px var(--sans); min-width: 6.5em; font-variant-numeric: tabular-nums; }
+  .bar input[type=range] { flex: 1; accent-color: var(--blue); }
+  .pill { cursor: pointer; font-size: 13px; padding: 5px 12px; border-radius: 980px; background: var(--fill); user-select: none; }
+  .pill:hover { background: #dedee3; }
+  .pill.on { background: var(--blue); color: #fff; }
+
+  aside { padding: 8px 0; }
+  .item { padding: 12px 20px; }
+  .item + .item { border-top: 1px solid #ececf0; }
+  .item h4 { margin: 0 0 3px; font-size: 12px; font-weight: 500; color: var(--sub); }
+  .item p { margin: 0; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 9px; border-radius: 980px; margin-left: 6px;
+           vertical-align: 1px; }
+  .badge.yes { background: var(--green-soft); color: var(--green); }
+  .badge.no { background: var(--red-soft); color: var(--red); }
+  .na { color: var(--sub); font-size: 14px; }
+  .tally { display: flex; gap: 10px; padding: 14px 20px 10px; }
+  .tally div { flex: 1; background: var(--bg); border-radius: 12px; padding: 10px 12px; }
+  .tally b { display: block; font: 600 22px var(--display); letter-spacing: -0.02em; }
+  .tally span { font-size: 12px; color: var(--sub); }
+  .hint { color: var(--sub); padding: 12px 20px; margin: 0; }
+  .err { color: var(--red); padding: 12px 20px; margin: 0; }
+  kbd { font: 12px var(--sans); background: var(--fill); border-radius: 5px; padding: 1px 6px; }
+
+  .top .tabs { margin-left: auto; }
+  .tabs .opt { font-size: 14px; padding: 5px 16px; }
+  .field.grow { flex: 1 1 340px; }
+  input.line { flex: 1; min-width: 0; border: 0; border-radius: 10px; background: var(--bg); padding: 8px 14px;
+               font: 500 17px var(--sans); color: var(--ink); outline: none; }
+  input.line:focus { box-shadow: 0 0 0 3px rgba(0,113,227,.25); background: #fff; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: -4px 4px 18px; color: var(--sub); font-size: 13px; }
+  .chip { cursor: pointer; background: var(--card); border-radius: 980px; padding: 5px 12px; color: var(--ink); font-size: 13px;
+          box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .chip:hover { background: #fafafc; }
+  [hidden] { display: none !important; }
+  @media (max-width: 860px) { .main { grid-template-columns: 1fr; } button.go { margin-left: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>Nhóm 19</h1>
+    <div class="seg tabs"><span class="opt on" data-k="tab" data-v="exp">Thí nghiệm</span><span class="opt" data-k="tab" data-v="free">Tự điền</span></div>
+  </div>
+
+  <div id="tab-exp">
+  <div class="ctl card">
+    <div class="field"><label>Cặp</label>
+      <div class="stepper"><span class="arr" id="prev">‹</span><input class="num" id="num" value="1"><span class="arr" id="next">›</span></div>
+      <span class="of" id="of"></span>
+      <span class="ghost" id="rand">Ngẫu nhiên</span></div>
+    <div class="field"><label>Tập</label><div class="seg"><span class="opt on" data-k="set" data-v="test">Kiểm tra</span><span class="opt" data-k="set" data-v="train">Huấn luyện</span></div></div>
+    <div class="field"><label>Che</label><div class="seg"><span class="opt on" data-k="dir" data-v="prev">Câu trên</span><span class="opt" data-k="dir" data-v="next">Câu dưới</span></div></div>
+    <div class="field"><label>Vùng</label><div class="seg"><span class="opt on" data-k="free" data-v="1">40 ô</span><span class="opt" data-k="free" data-v="0">Đúng độ dài</span></div></div>
+    <div class="field"><label>Mở ô</label><div class="seg"><span class="opt on" data-k="remask" data-v="low_confidence">Tin nhất</span><span class="opt" data-k="remask" data-v="random">Ngẫu nhiên</span></div></div>
+    <button class="go" id="go">Điền</button>
+  </div>
+
+  <div class="main">
+    <section class="poem card">
+      <div id="rows"></div>
+      <div class="bar" id="bar" hidden>
+        <span class="k" id="stepk"></span>
+        <input type="range" id="scrub" min="0" value="0">
+        <span class="pill" id="replay">Phát lại</span>
+        <span class="pill" id="order">Thứ tự mở</span>
+      </div>
+    </section>
+    <aside class="card" id="notes"><p class="hint">Chọn một cặp câu rồi bấm <b>Điền</b>.<br><kbd>←</kbd> <kbd>→</kbd> đổi cặp · <kbd>Enter</kbd> để điền.</p></aside>
+  </div>
+  </div>
+
+  <div id="tab-free" hidden>
+    <div class="ctl card">
+      <div class="field grow"><label>Câu</label><input id="gtxt" class="line" spellcheck="false" autocomplete="off" placeholder="Gõ một câu thơ…" value="cảo thơm lần giở trước đèn"></div>
+      <div class="field"><label>Đoán</label><div class="seg"><span class="opt on" data-k="gdir" data-v="prev">Câu trước</span><span class="opt" data-k="gdir" data-v="next">Câu sau</span></div></div>
+      <div class="field"><label>Mở ô</label><div class="seg"><span class="opt on" data-k="gr" data-v="low_confidence">Tin nhất</span><span class="opt" data-k="gr" data-v="random">Ngẫu nhiên</span></div></div>
+      <button class="go" id="go2">Đoán</button>
+    </div>
+    <div class="meta" id="chips"><span>Thử:</span></div>
+    <div class="main">
+      <section class="poem card">
+        <div id="grows"></div>
+        <div class="bar" id="gbar" hidden>
+          <span class="k" id="gstepk"></span>
+          <input type="range" id="gscrub" min="0" value="0">
+          <span class="pill" id="greplay">Phát lại</span>
+          <span class="pill" id="gorder">Thứ tự mở</span>
+        </div>
+      </section>
+      <aside class="card" id="gnotes"><p class="hint">Gõ một câu bất kỳ rồi bấm <b>Đoán</b>, mô hình sẽ điền câu đứng trước (hoặc sau) nó.<br>Nếu câu có trong 800 câu đầu Truyện Kiều, kết quả được chấm với câu thật.</p></aside>
+    </div>
+  </div>
+</div>
+
+<script>
+const S = { set: "test", dir: "prev", free: "1", remask: "low_confidence", tab: "exp", gdir: "prev", gr: "low_confidence" };
+let poem = null, tried = 0, hit = 0, gtried = 0;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+
+const pairs = () => poem[S.set];
+function cur() {
+  const k = Math.min(Math.max(parseInt($("num").value) || 1, 1), pairs().length);
+  $("num").value = k;
+  return pairs()[k - 1];
+}
+
+function cell(ch, cls = "", order = "") {
+  const d = document.createElement("div");
+  d.className = "c " + cls + (ch === " " ? " sp" : "");
+  d.dataset.ch = ch;
+  d.innerHTML = `<span class="ch">${ch === " " ? "&nbsp;" : esc(ch)}</span><span class="o">${order}</span>`;
+  return d;
+}
+
+function block(label, chars) {
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<p class="ln">${esc(label)}</p>`;
+  if (typeof chars === "string") {
+    const t = document.createElement("p");
+    t.className = "given-text";
+    t.textContent = chars || "—";
+    wrap.appendChild(t);
+    return wrap;
+  }
+  const r = document.createElement("div");
+  r.className = "row";
+  let w = null;
+  chars.forEach((c) => {
+    const ch = c.dataset.ch;
+    if (ch && ch !== " " && ch !== "/") {
+      if (!w) { w = document.createElement("span"); w.className = "w"; r.appendChild(w); }
+      w.appendChild(c);
+    } else { w = null; r.appendChild(c); }
+  });
+  wrap.appendChild(r);
+  return wrap;
+}
+
+const view = (p) => ({ rows: $(p + "rows"), bar: $(p + "bar"), stepk: $(p + "stepk"), scrub: $(p + "scrub"),
+                       notes: $(p + "notes"), replay: $(p + "replay"), order: $(p + "order"),
+                       res: null, timer: null, labels: null, head: "" });
+const EXP = view(""), GUESS = view("g");
+
+function layout(v, slots, given, dir) {
+  const [a, b] = v.labels;
+  v.rows.replaceChildren(block(a, dir === "prev" ? slots : given), block(b, dir === "prev" ? given : slots));
+}
+const blank = (n) => Array.from({ length: n }, () => cell("", "slot m"));
+
+function draw(v, upto) {
+  const r = v.res, st = Array(r.n).fill(null), ord = Array(r.n).fill("");
+  r.steps.slice(0, upto).forEach(([p, ch], s) => { st[p] = ch; ord[p] = s + 1; });
+  const last = upto > 0 ? r.steps[upto - 1][0] : -1;
+  let lo = 0, hi = r.n;
+  if (upto === r.n) {
+    const seps = st.map((c, p) => (c === "/" ? p : -1)).filter((p) => p >= 0);
+    if (seps.length) r.direction === "prev" ? (lo = seps[seps.length - 1] + 1) : (hi = seps[0]);
+  }
+  const slots = st.map((ch, p) => {
+    if (ch === null) return cell("", "slot m");
+    let cls = "slot";
+    if (p < lo || p >= hi) cls += " spill";
+    if (ch === "/") cls += " sep";
+    if (p === last && upto < r.n) cls += " new";
+    return cell(ch, cls, ord[p]);
+  });
+  layout(v, slots, r.given, r.direction);
+  v.stepk.textContent = `Bước ${upto}/${r.n}`;
+  v.scrub.value = upto;
+}
+
+function verdict(ans, gold) {
+  if (gold === null || gold === undefined) return "";
+  return ans === gold ? `<span class="badge yes">Đúng</span>` : `<span class="badge no">Sai</span>`;
+}
+function notes(v) {
+  const r = v.res, sign = r.direction === "prev" ? "«" : "»";
+  const tally = v === EXP
+    ? `<div class="tally"><div><b>${tried}</b><span>lần điền</span></div><div><b>${hit}</b><span>MDM đúng</span></div></div>` : "";
+  v.notes.innerHTML = `${v.head}
+    <div class="item"><h4>Đáp án</h4><p>${r.gold === null ? `<span class="na">Không có — câu này không nằm trong 800 câu đầu.</span>` : esc(r.gold)}</p></div>
+    <div class="item"><h4>MDM điền chỗ trống</h4><p>${esc(r.answer) || "—"}${verdict(r.answer, r.gold)}</p></div>
+    <div class="item"><h4>ARM viết tiếp</h4>
+      <p>${r.arm === null ? `<span class="na">Không làm được — ARM chỉ đọc từ trái sang, chưa thấy câu bên dưới.</span>`
+                          : `${esc(r.arm)}${verdict(r.arm, r.gold)}`}</p></div>
+    <div class="item"><h4>Hỏi bằng câu lệnh ${sign} · MDM</h4><p>${esc(r.inst_mdm) || "—"}${verdict(r.inst_mdm, r.gold)}</p></div>
+    <div class="item"><h4>Hỏi bằng câu lệnh ${sign} · ARM</h4><p>${esc(r.inst_arm) || "—"}${verdict(r.inst_arm, r.gold)}</p></div>
+    ${tally}`;
+}
+
+function stop(v) { if (v.timer) { clearInterval(v.timer); v.timer = null; } }
+function play(v) {
+  stop(v);
+  let k = 0;
+  draw(v, 0);
+  v.timer = setInterval(() => { k++; draw(v, k); if (k >= v.res.n) { stop(v); notes(v); } }, 70);
+}
+
+async function run(v, url, body, btn) {
+  stop(v);
+  btn.disabled = true;
+  try {
+    const r = await fetch(url, { method: "POST", body: JSON.stringify(body) });
+    const j = await r.json();
+    if (j.error) throw new Error(j.error);
+    v.res = j;
+    v.scrub.max = j.n;
+    v.bar.hidden = false;
+    v.notes.innerHTML = `<p class="hint">Đang mở ô…</p>`;
+    play(v);
+    return j;
+  } catch (e) {
+    v.notes.innerHTML = `<p class="err">${esc(String(e.message || e))}</p>`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function preview() {
+  stop(EXP);
+  EXP.res = null;
+  EXP.bar.hidden = true;
+  const i = cur(), L = poem.lines;
+  $("of").textContent = `trên ${pairs().length}`;
+  EXP.labels = [`Câu ${i + 1}`, `Câu ${i + 2}`];
+  const hide = S.dir === "prev" ? L[i] : L[i + 1];
+  layout(EXP, blank(S.free === "1" ? 40 : hide.length), S.dir === "prev" ? L[i + 1] : L[i], S.dir);
+}
+
+async function go() {
+  const i = cur();
+  EXP.labels = [`Câu ${i + 1}`, `Câu ${i + 2}`];
+  EXP.head = "";
+  const j = await run(EXP, "/api/fill", { i, dir: S.dir, free: S.free === "1", remask: S.remask, seed: tried }, $("go"));
+  if (j) { tried++; if (j.ok) hit++; }
+}
+
+function glabels() {
+  return S.gdir === "prev" ? ["Câu đứng trước · mô hình đoán", "Câu bạn gõ"] : ["Câu bạn gõ", "Câu đứng sau · mô hình đoán"];
+}
+function gpreview() {
+  stop(GUESS);
+  GUESS.res = null;
+  GUESS.bar.hidden = true;
+  GUESS.labels = glabels();
+  layout(GUESS, blank(40), $("gtxt").value.trim().toLowerCase(), S.gdir);
+}
+async function go2() {
+  GUESS.labels = glabels();
+  const j = await run(GUESS, "/api/guess", { text: $("gtxt").value, dir: S.gdir, remask: S.gr, seed: gtried }, $("go2"));
+  if (!j) return;
+  gtried++;
+  const where = j.line === null ? "Câu tự gõ, không có trong 800 câu đầu"
+    : `Câu ${j.line} trong Truyện Kiều` + (j.pair_set === "test" ? " · cặp kiểm tra, mô hình chưa từng được hỏi"
+      : j.pair_set === "train" ? " · cặp huấn luyện, đã được dạy câu lệnh" : "");
+  GUESS.head = `<div class="item"><h4>Câu bạn gõ</h4><p>${esc(j.given)}</p><p class="na">${where}</p></div>`;
+}
+
+function chips() {
+  const box = $("chips"), L = poem.lines, T = poem.test;
+  const pick = () => L[T[Math.floor(Math.random() * T.length)] + 1];
+  [pick(), pick(), "em đi học về muộn chiều nay"].forEach((t) => {
+    const c = document.createElement("span");
+    c.className = "chip";
+    c.textContent = t;
+    c.onclick = () => { $("gtxt").value = t; gpreview(); };
+    box.appendChild(c);
+  });
+}
+
+document.querySelectorAll(".opt").forEach((o) => o.addEventListener("click", () => {
+  const k = o.dataset.k;
+  S[k] = o.dataset.v;
+  document.querySelectorAll(`.opt[data-k="${k}"]`).forEach((x) => x.classList.toggle("on", x === o));
+  if (k === "tab") { $("tab-exp").hidden = S.tab !== "exp"; $("tab-free").hidden = S.tab !== "free"; }
+  else if (k === "gdir") gpreview();
+  else if (k !== "gr") preview();
+}));
+const step = (d) => { $("num").value = (parseInt($("num").value) || 1) + d; preview(); };
+$("prev").onclick = () => step(-1);
+$("next").onclick = () => step(1);
+$("rand").onclick = () => { $("num").value = 1 + Math.floor(Math.random() * pairs().length); preview(); };
+$("num").addEventListener("change", preview);
+$("go").onclick = go;
+$("go2").onclick = go2;
+$("gtxt").addEventListener("input", gpreview);
+for (const v of [EXP, GUESS]) {
+  v.replay.onclick = () => v.res && play(v);
+  v.order.onclick = () => v.order.classList.toggle("on", v.rows.classList.toggle("show-order"));
+  v.scrub.addEventListener("input", (e) => { stop(v); draw(v, +e.target.value); if (+e.target.value === v.res.n) notes(v); });
+}
+document.addEventListener("keydown", (e) => {
+  if (e.target.id === "gtxt") { if (e.key === "Enter") go2(); return; }
+  if (S.tab !== "exp") return;
+  if (e.target.tagName === "INPUT" && e.key !== "Enter") return;
+  if (e.key === "ArrowLeft") step(-1);
+  else if (e.key === "ArrowRight") step(1);
+  else if (e.key === "Enter") go();
+});
+
+fetch("/api/poem").then((r) => r.json()).then((p) => { poem = p; preview(); gpreview(); chips(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+ckpt/
+results/*.log
+results/*.pid
+data/wiki_*.npy
+data/syllables.json
+.venv/
+data/wiki_vi_clean.txt.gz

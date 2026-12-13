@@ -1,0 +1,10 @@
+{
+  "source": "/Users/toanquoc/Documents/workspace/toanquoc-ocr-vietnamese/data/corpus/vi_wiki.txt",
+  "n_chars": 30000000,
+  "train": 27000000,
+  "val": 1500000,
+  "test": 1500000,
+  "K": 94,
+  "unigram_entropy_bits": 4.8144,
+  "sample": "internet society hay isoc là một tổ chức quốc tế hoạt động phi lợi nhuận phi chính phủ và bao gồm các thành viên có trình độ chuyên ngành tổ chức này chú trọng đến tiêu chuẩn giáo dục và các vấn đề về"
+}

@@ -1,0 +1,95 @@
+{
+ "windows": 256,
+ "len": 128,
+ "mc": 64,
+ "rows": [
+  {
+   "name": "wiki_arm_l",
+   "kind": "arm",
+   "size": "l",
+   "n_params": 17702784,
+   "steps": 4000,
+   "tokens": 32768000,
+   "flops": 3480508956672000,
+   "test_bits": 1.7462,
+   "mc_se": 0.0
+  },
+  {
+   "name": "wiki_arm_m",
+   "kind": "arm",
+   "size": "m",
+   "n_params": 6426880,
+   "steps": 6000,
+   "tokens": 49152000,
+   "flops": 1895364034560000,
+   "test_bits": 1.7422,
+   "mc_se": 0.0
+  },
+  {
+   "name": "wiki_arm_s",
+   "kind": "arm",
+   "size": "s",
+   "n_params": 2656704,
+   "steps": 6000,
+   "tokens": 49152000,
+   "flops": 783493890048000,
+   "test_bits": 1.7952,
+   "mc_se": 0.0
+  },
+  {
+   "name": "wiki_arm_xs",
+   "kind": "arm",
+   "size": "xs",
+   "n_params": 1049728,
+   "steps": 6000,
+   "tokens": 49152000,
+   "flops": 309577383936000,
+   "test_bits": 1.8654,
+   "mc_se": 0.0
+  },
+  {
+   "name": "wiki_mdm_l",
+   "kind": "mdm",
+   "size": "l",
+   "n_params": 17702784,
+   "steps": 4000,
+   "tokens": 32768000,
+   "flops": 3480508956672000,
+   "test_bits": 2.3733,
+   "mc_se": 0.0062
+  },
+  {
+   "name": "wiki_mdm_m",
+   "kind": "mdm",
+   "size": "m",
+   "n_params": 6426880,
+   "steps": 6000,
+   "tokens": 49152000,
+   "flops": 1895364034560000,
+   "test_bits": 2.3663,
+   "mc_se": 0.0101
+  },
+  {
+   "name": "wiki_mdm_s",
+   "kind": "mdm",
+   "size": "s",
+   "n_params": 2656704,
+   "steps": 6000,
+   "tokens": 49152000,
+   "flops": 783493890048000,
+   "test_bits": 2.3809,
+   "mc_se": 0.0046
+  },
+  {
+   "name": "wiki_mdm_xs",
+   "kind": "mdm",
+   "size": "xs",
+   "n_params": 1049728,
+   "steps": 6000,
+   "tokens": 49152000,
+   "flops": 309577383936000,
+   "test_bits": 2.436,
+   "mc_se": 0.0076
+  }
+ ]
+}

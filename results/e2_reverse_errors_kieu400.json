@@ -1,0 +1,20 @@
+{
+ "ARM": {
+  "n": 399,
+  "dung_cau_truoc": 0,
+  "la_cau_sau": 197,
+  "la_cau_co_trong_tho": 305,
+  "dung_cau_truoc_pct": 0.0,
+  "la_cau_sau_pct": 49.4,
+  "la_cau_co_trong_tho_pct": 76.4
+ },
+ "MDM (LLaDA)": {
+  "n": 399,
+  "dung_cau_truoc": 0,
+  "la_cau_sau": 64,
+  "la_cau_co_trong_tho": 64,
+  "dung_cau_truoc_pct": 0.0,
+  "la_cau_sau_pct": 16.0,
+  "la_cau_co_trong_tho_pct": 16.0
+ }
+}

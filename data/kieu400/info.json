@@ -1,0 +1,14 @@
+{
+  "n_lines": 800,
+  "luc": 400,
+  "bat": 400,
+  "dropped_non_verse": 0,
+  "n_train_pairs": 400,
+  "n_test_pairs": 399,
+  "n_chars": 24698,
+  "first": [
+    "trăm năm trong cõi người ta",
+    "chữ tài chữ mệnh khéo là ghét nhau"
+  ],
+  "seed": 0
+}
