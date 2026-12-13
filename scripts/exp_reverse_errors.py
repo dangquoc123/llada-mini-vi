@@ -33,18 +33,22 @@ def phan_loai(pred: Sequence[str], pairs: Sequence[int], lines: List[str]) -> di
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--data", default="kieu400")
+    ap.add_argument("--size", default="m", help="cỡ checkpoint: ckpt/<data>_<kind>_<size>.pt")
+    ap.add_argument("--limit", type=int, default=0, help="chỉ xét N cặp test đầu (0 = tất cả)")
+    ap.add_argument("--out", default=None,
+                    help="file kết quả; mặc định results/e2_reverse_errors_<data>.json")
     a = ap.parse_args()
     dev = default_device()
     data = KieuData(dev, L, a.data)
-    pairs = data.test_pairs
+    pairs = data.test_pairs[: a.limit] if a.limit else data.test_pairs
     queries, _ = pair_queries(data.lines, pairs, "prev")
     out = {}
     for kind, mname in TEN_MO_HINH.items():
-        model, _ = load(str(ROOT / f"ckpt/{a.data}_{kind}_m.pt"), dev)
+        model, _ = load(str(ROOT / f"ckpt/{a.data}_{kind}_{a.size}.pt"), dev)
         row = phan_loai(ask(kind, model, queries, L, dev), pairs, data.lines)
         out[mname] = row
         print(kind, row, flush=True)
-    p = ROOT / "results" / f"e2_reverse_errors_{a.data}.json"
+    p = Path(a.out) if a.out else ROOT / "results" / f"e2_reverse_errors_{a.data}.json"
     p.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     print("→", p)
 
